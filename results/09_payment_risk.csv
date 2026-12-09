@@ -1,0 +1,5 @@
+payment_method,orders,cancel_pct,return_pct
+COD,2373,11.8,10.2
+UPI,7192,3.1,4.8
+Credit/Debit Card,2633,2.5,5.2
+Wallet,927,1.6,4.9

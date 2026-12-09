@@ -1,0 +1,7 @@
+segment,customers,revenue,avg_value,avg_recency_days
+Champions,1006,10024617.0,9965.0,90.0
+At Risk,1304,9623912.0,7380.0,463.0
+Loyal,1140,6759452.0,5929.0,191.0
+Hibernating,998,2652140.0,2657.0,483.0
+New / Promising,860,2217102.0,2578.0,98.0
+Needs Attention,444,1263125.0,2845.0,258.0

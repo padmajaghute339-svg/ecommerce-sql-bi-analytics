@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retail Pulse | Sales &amp; Customer Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--ink:#1e293b;--mu:#64748b;--bg:#f3f4f9;--ind:#4f46e5;--teal:#14b8a6;--amb:#f59e0b;--rose:#f43f5e;--sky:#0ea5e9;--em:#10b981}
+*{box-sizing:border-box}body{margin:0;font:14px Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+aside{position:fixed;inset:0 auto 0 0;width:216px;background:linear-gradient(180deg,#1e1b4b,#312e81);color:#c7d2fe;padding:24px 16px}
+.logo{font:700 20px Poppins,sans-serif;color:#fff;margin-bottom:4px}.logo span{color:#fbbf24}.tag{font-size:11px;margin-bottom:28px;opacity:.7}
+aside a{display:block;padding:10px 12px;margin-bottom:4px;border-radius:8px;color:#c7d2fe;text-decoration:none;font-weight:500}
+aside a:hover{background:rgba(255,255,255,.12);color:#fff}.foot{position:absolute;bottom:20px;left:16px;right:16px;font-size:11px;opacity:.6}
+main{margin-left:216px;padding:26px 30px 40px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+h1{font:700 24px Poppins,sans-serif;margin:0}.sub{color:var(--mu);margin-top:2px}.pill{background:#fff;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--ind);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{font:600 16px Poppins,sans-serif;margin:30px 0 12px;display:flex;align-items:center;gap:8px}h2:before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c,var(--ind))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px rgba(30,41,59,.06);border-top:4px solid var(--c)}
+.kpi .l{font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.04em}.kpi .v{font:700 26px Poppins,sans-serif;margin:6px 0 2px;color:var(--c)}.kpi .d{font-size:12px;color:var(--mu)}
+.up{color:var(--em)!important;font-weight:600}.dn{color:var(--rose)!important;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(30,41,59,.06);overflow-x:auto}.card h3{margin:0 0 2px;font-size:14px;font-weight:600}.card .hint{color:var(--mu);font-size:12px;margin-bottom:10px}
+.h{height:250px;position:relative}.note{margin:12px 0 0;padding:9px 12px;border-radius:8px;background:var(--nb,#eef2ff);font-size:12.5px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:5px 6px;text-align:center}th{color:var(--mu);font-weight:600}
+.badge{padding:2px 9px;border-radius:12px;font-weight:600;background:#fef3c7;color:#b45309}
+@media(max-width:960px){aside{position:static;width:auto;display:flex;gap:6px;flex-wrap:wrap;padding:12px}.logo,.tag,.foot{display:none}main{margin:0;padding:16px}.grid>*{grid-column:span 12!important}}
+</style></head><body>
+<aside><div class="logo">Retail<span>Pulse</span></div><div class="tag">Sales &amp; customer analytics</div>
+<a href="#ov">Overview</a><a href="#cu">Customers</a><a href="#pr">Products</a><a href="#rk">Channels &amp; Risk</a><div class="foot">SQL &rarr; SQLite &rarr; dashboard<br>Synthetic data, 2024&ndash;25</div></aside>
+<main><header><div><h1>Business Performance Dashboard</h1><div class="sub">Delivered orders only &middot; Jan 2024 &ndash; Dec 2025 &middot; India</div></div><div class="pill">All figures from SQL queries</div></header>
+<div class="kpis" id="k"></div>
+
+<h2 id="ov" style="--c:#4f46e5">Revenue Overview</h2>
+<div class="grid"><div class="card s8"><h3>Monthly revenue</h3><div class="hint">Bars = revenue, line = 3-month moving average</div><div class="h"><canvas id="rev"></canvas></div><p class="note" id="n1"></p></div>
+<div class="card s4"><h3>Revenue by city</h3><div class="hint">Share of total net revenue</div><div class="h"><canvas id="city"></canvas></div><p class="note" id="n2" style="--nb:#e0f2fe"></p></div></div>
+
+<h2 id="cu" style="--c:#14b8a6">Customers &amp; Retention</h2>
+<div class="grid"><div class="card s7"><h3>Cohort retention heatmap</h3><div class="hint">% of each first-purchase cohort that ordered again, by months since first order</div><div id="coh"></div><p class="note" id="n3" style="--nb:#ccfbf1"></p></div>
+<div class="card s5"><h3>RFM customer segments</h3><div class="hint">Revenue contributed by each segment</div><div class="h"><canvas id="rfm"></canvas></div><p class="note" id="n4" style="--nb:#ccfbf1"></p></div></div>
+
+<h2 id="pr" style="--c:#f59e0b">Products &amp; Cross-sell</h2>
+<div class="grid"><div class="card s7"><h3>Product Pareto curve</h3><div class="hint">Cumulative revenue % as products are ranked best to worst</div><div class="h"><canvas id="par"></canvas></div><p class="note" id="n5" style="--nb:#fef3c7"></p></div>
+<div class="card s5"><h3>Category affinity</h3><div class="hint">If a basket has A, how likely it also has B (lift &gt; 1 = positive link)</div><table id="bk"></table></div></div>
+
+<h2 id="rk" style="--c:#f43f5e">Acquisition Channels &amp; Order Risk</h2>
+<div class="grid"><div class="card s5"><h3>LTV vs CAC by channel</h3><div class="hint">Rupees per customer</div><div class="h"><canvas id="chn"></canvas></div><p class="note" id="n6" style="--nb:#dcfce7"></p></div>
+<div class="card s4"><h3>Cancellation &amp; returns</h3><div class="hint">% of orders, by payment method</div><div class="h"><canvas id="pay"></canvas></div><p class="note" id="n7" style="--nb:#ffe4e6"></p></div>
+<div class="card s3" style="grid-column:span 3"><h3>Order mix</h3><div class="hint">By payment method</div><div class="h"><canvas id="mix"></canvas></div></div></div></main>
+<script>
+const D=__DATA__,K=D.kpi,M=D.monthly,$=i=>document.getElementById(i);
+const inr=n=>'\u20b9'+(n>=1e7?(n/1e7).toFixed(2)+' Cr':n>=1e5?(n/1e5).toFixed(1)+' L':Math.round(n).toLocaleString('en-IN'));
+Chart.defaults.font.family='Inter,system-ui,sans-serif';Chart.defaults.color='#64748b';Chart.defaults.maintainAspectRatio=false;Chart.defaults.plugins.legend.labels.usePointStyle=true;
+const C={ind:'#4f46e5',teal:'#14b8a6',amb:'#f59e0b',rose:'#f43f5e',sky:'#0ea5e9',em:'#10b981',sl:'#94a3b8'};
+const grid={grid:{color:'#eef0f5'},border:{display:false}},nogrid={grid:{display:false}};
+const last=M[M.length-1],prev=M[M.length-2],g=((last.revenue/prev.revenue-1)*100).toFixed(1);
+[['Net revenue',inr(K.revenue),`<span class="${g>=0?'up':'dn'}">${g>=0?'\u25b2':'\u25bc'} ${Math.abs(g)}%</span> vs ${prev.month}`,C.ind],
+['Orders',K.orders.toLocaleString('en-IN'),'Delivered orders',C.sky],['Customers',K.buyers.toLocaleString('en-IN'),'Unique buyers',C.teal],
+['Avg order value',inr(K.aov),'Per delivered order',C.amb],['Repeat rate',K.repeat_rate+'%','Bought 2+ times',C.em]]
+.forEach(([l,v,d,c])=>$('k').innerHTML+=`<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`);
+const best=M.reduce((a,b)=>b.revenue>a.revenue?b:a);
+new Chart($('rev'),{data:{labels:M.map(x=>x.month),datasets:[{type:'bar',label:'Revenue',data:M.map(x=>x.revenue),borderRadius:5,backgroundColor:c=>{const a=c.chart.chartArea;if(!a)return C.ind;const q=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);q.addColorStop(0,'#818cf8');q.addColorStop(1,'#4f46e5');return q}},
+{type:'line',label:'3-month avg',data:M.map(x=>x.rev_3m_avg),borderColor:C.amb,borderWidth:3,tension:.35,pointRadius:0}]},options:{scales:{y:{...grid,ticks:{callback:inr}},x:nogrid}}});
+$('n1').innerHTML=`Peak month: <b>${best.month}</b> at ${inr(best.revenue)}. Latest month is ${Math.abs(g)}% ${g>=0?'above':'below'} the previous one.`;
+new Chart($('city'),{type:'bar',data:{labels:D.city.map(x=>x.city),datasets:[{data:D.city.map(x=>x.revenue),backgroundColor:C.sky,borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{...grid,ticks:{callback:inr}},y:nogrid}}});
+$('n2').innerHTML=`<b>${D.city[0].city}</b> leads with ${D.city[0].share_pct}% of revenue; top 3 cities contribute ${D.city.slice(0,3).reduce((s,x)=>s+x.share_pct,0).toFixed(0)}%.`;
+const cos=[...new Set(D.cohort.map(x=>x.cohort))];let t='<table><tr><th>Cohort</th><th>Size</th>'+[0,1,2,3,4,5,6].map(i=>`<th>M${i}</th>`).join('')+'</tr>';
+cos.forEach(c=>{const r=D.cohort.filter(x=>x.cohort==c);t+=`<tr><td style="text-align:left;font-weight:600">${c}</td><td>${r[0].cohort_size}</td>`;for(let i=0;i<=6;i++){const z=r.find(x=>x.m_idx==i);t+=z?`<td style="background:rgba(20,184,166,${Math.min(1,z.retention_pct/100*1.5+.06)});color:${z.retention_pct>45?'#fff':'#134e4a'};border-radius:4px">${z.retention_pct}</td>`:'<td></td>'}t+='</tr>'});$('coh').innerHTML=t+'</table>';
+const m1=D.cohort.filter(x=>x.m_idx==1&&x.cohort<'2025-12');$('n3').innerHTML=`Only <b>${(100*m1.reduce((s,x)=>s+x.active,0)/m1.reduce((s,x)=>s+x.cohort_size,0)).toFixed(1)}%</b> of customers buy again in month 1 &ndash; the biggest drop-off in the journey.`;
+const sc={'Champions':C.em,'Loyal':C.teal,'New / Promising':C.sky,'Needs Attention':C.amb,'At Risk':C.rose,'Hibernating':C.sl},tr=D.rfm.reduce((s,x)=>s+x.revenue,0);
+new Chart($('rfm'),{type:'bar',data:{labels:D.rfm.map(x=>x.segment),datasets:[{data:D.rfm.map(x=>x.revenue),backgroundColor:D.rfm.map(x=>sc[x.segment]),borderRadius:5}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{...grid,ticks:{callback:inr}},y:nogrid}}});
+const ar=D.rfm.find(x=>x.segment=='At Risk');$('n4').innerHTML=ar?`<b>${ar.customers.toLocaleString()}</b> At-Risk customers hold ${inr(ar.revenue)} of past revenue &ndash; prime win-back target.`:'';
+const A=D.pareto.filter(x=>x.abc_class=='A').length;
+new Chart($('par'),{type:'line',data:{labels:D.pareto.map(x=>x.rk),datasets:[{label:'Cumulative revenue %',data:D.pareto.map(x=>x.cum_pct),borderColor:C.amb,backgroundColor:'rgba(245,158,11,.18)',fill:true,pointRadius:0,borderWidth:3},{label:'80% line',data:D.pareto.map(()=>80),borderColor:C.rose,borderDash:[6,4],pointRadius:0,borderWidth:1.5}]},options:{scales:{y:{...grid,max:100},x:{...nogrid,ticks:{maxTicksLimit:10}}}}});
+$('n5').innerHTML=`<b>${A} of ${D.pareto.length}</b> products (${(100*A/D.pareto.length).toFixed(0)}%) generate 80% of revenue &ndash; keep these always in stock.`;
+$('bk').innerHTML='<tr><th>If basket has</th><th>Also has</th><th>Conf.</th><th>Lift</th></tr>'+D.basket.map(x=>`<tr><td>${x.antecedent}</td><td>${x.consequent}</td><td>${x.confidence}</td><td><span class="badge">${x.lift}x</span></td></tr>`).join('');
+new Chart($('chn'),{type:'bar',data:{labels:D.channel.map(x=>x.channel),datasets:[{label:'LTV',data:D.channel.map(x=>x.ltv),backgroundColor:C.em,borderRadius:4},{label:'CAC',data:D.channel.map(x=>x.cac),backgroundColor:C.rose,borderRadius:4}]},options:{scales:{y:{...grid},x:nogrid}}});
+const pc=D.channel.filter(x=>x.channel!='Organic'),w=D.channel[D.channel.length-1];$('n6').innerHTML=`<b>${w.channel}</b> pays back only ${w.ltv_cac}x its CAC; best paid channel is <b>${pc[0].channel}</b> (${pc[0].ltv_cac}x).`;
+new Chart($('pay'),{type:'bar',data:{labels:D.pay.map(x=>x.payment_method),datasets:[{label:'Cancelled',data:D.pay.map(x=>x.cancel_pct),backgroundColor:C.amb,borderRadius:4},{label:'Returned',data:D.pay.map(x=>x.return_pct),backgroundColor:C.rose,borderRadius:4}]},options:{scales:{x:{...nogrid,stacked:true,ticks:{maxRotation:0,font:{size:10}}},y:{...grid,stacked:true}}}});
+const cod=D.pay.find(x=>x.payment_method=='COD');$('n7').innerHTML=`COD loses <b>${(cod.cancel_pct+cod.return_pct).toFixed(1)}%</b> of orders to cancellation/returns.`;
+new Chart($('mix'),{type:'doughnut',data:{labels:D.pay.map(x=>x.payment_method),datasets:[{data:D.pay.map(x=>x.orders),backgroundColor:[C.ind,C.amb,C.teal,C.sky],borderWidth:2}]},options:{cutout:'62%',plugins:{legend:{position:'bottom',labels:{boxWidth:8,font:{size:10}}}}}});
+</script></body></html>

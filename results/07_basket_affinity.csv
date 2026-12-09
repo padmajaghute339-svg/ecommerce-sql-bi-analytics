@@ -1,0 +1,43 @@
+antecedent,consequent,together,support_pct,confidence,lift
+Accessories,Electronics,517,3.94,0.159,2.16
+Electronics,Accessories,517,3.94,0.536,2.16
+Electronics,Grocery,116,0.88,0.12,0.74
+Grocery,Electronics,116,0.88,0.055,0.74
+Accessories,Home & Kitchen,427,3.25,0.131,0.73
+Home & Kitchen,Accessories,427,3.25,0.18,0.73
+Accessories,Books,710,5.41,0.218,0.71
+Beauty,Books,668,5.09,0.216,0.71
+Books,Accessories,710,5.41,0.177,0.71
+Books,Beauty,668,5.09,0.166,0.71
+Books,Electronics,210,1.6,0.052,0.71
+Electronics,Books,210,1.6,0.218,0.71
+Electronics,Home & Kitchen,121,0.92,0.126,0.7
+Home & Kitchen,Electronics,121,0.92,0.051,0.7
+Books,Fashion,1070,8.15,0.266,0.69
+Fashion,Books,1070,8.15,0.212,0.69
+Grocery,Home & Kitchen,264,2.01,0.124,0.69
+Home & Kitchen,Grocery,264,2.01,0.112,0.69
+Accessories,Fashion,856,6.52,0.263,0.68
+Accessories,Grocery,360,2.74,0.111,0.68
+Electronics,Fashion,254,1.94,0.263,0.68
+Fashion,Accessories,856,6.52,0.17,0.68
+Fashion,Electronics,254,1.94,0.05,0.68
+Grocery,Accessories,360,2.74,0.17,0.68
+Beauty,Fashion,793,6.04,0.256,0.67
+Beauty,Home & Kitchen,371,2.83,0.12,0.67
+Fashion,Beauty,793,6.04,0.157,0.67
+Fashion,Grocery,545,4.15,0.108,0.67
+Fashion,Home & Kitchen,611,4.66,0.121,0.67
+Grocery,Fashion,545,4.15,0.257,0.67
+Home & Kitchen,Beauty,371,2.83,0.157,0.67
+Home & Kitchen,Fashion,611,4.66,0.258,0.67
+Beauty,Electronics,150,1.14,0.049,0.66
+Beauty,Grocery,332,2.53,0.107,0.66
+Electronics,Beauty,150,1.14,0.156,0.66
+Grocery,Beauty,332,2.53,0.156,0.66
+Accessories,Beauty,489,3.73,0.15,0.64
+Beauty,Accessories,489,3.73,0.158,0.64
+Books,Grocery,411,3.13,0.102,0.63
+Books,Home & Kitchen,459,3.5,0.114,0.63
+Grocery,Books,411,3.13,0.194,0.63
+Home & Kitchen,Books,459,3.5,0.194,0.63
