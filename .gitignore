@@ -1,2 +1,23 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
 
+# Virtual environments
+.venv/
+venv/
+ENV/
 
+# Generated local artifacts
+dashboard.html
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
